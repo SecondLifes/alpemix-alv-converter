@@ -55,6 +55,17 @@ that break something else in the kit.
 
 ### Added
 
+- `.agents/skills/rad-code-fix/` — bundled copy of the workspace's own
+  `rad-code-fix` skill: `SKILL.md`, `agents/openai.yaml`,
+  `references/finding-taxonomy.md`, `references/probe-patterns.md`,
+  `references/toolchain-map.md`. Language- and toolchain-agnostic whole-file
+  code auditing — it measures a baseline before changing anything, reports
+  findings with evidence, applies approved repairs leaf-first from a dependency
+  DAG, implements requested enhancements against acceptance criteria, and
+  applies a findings report written elsewhere by re-verifying every entry
+  against the code as it stands now rather than trusting it. Now part of the workspace's default skill
+  bundle.
+
 - The converter's own sources are now committed: `src/delphi/` (`Alv.Core`,
   `Alv.FFmpeg`, `Alv.Export`, `Alv.Converter`, `AlvConverter.dpr`,
   `AlvConverter.dproj`) and `src/python/` (`alv_core.py`, `alv_inspect.py`,
