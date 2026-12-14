@@ -1,5 +1,5 @@
 # This kit has no tools/ folder. It used to run tools/verify-kit.ps1 here, and
-# the generator kept .claude/ and .cursor/ in step with .agents/ automatically.
+# the generator kept .claude/ in step with .agents/ automatically.
 # Both are gone, so the copies are now synced by hand — which means this
 # workflow is the only thing that catches a forgotten one. See
 # .agents/rules/sync-workflow.md.
@@ -21,15 +21,14 @@ jobs:
           shopt -s nullglob
           for src in .agents/rules/*.md; do
             name=$(basename "$src" .md)
-            for copy in ".claude/rules/$name.md" ".cursor/rules/$name.mdc"; do
-              if [ ! -f "$copy" ]; then
-                echo "::error file=$src::missing copy $copy"
-                status=1
-              elif ! diff -q "$src" "$copy" >/dev/null; then
-                echo "::error file=$copy::out of sync with $src"
-                status=1
-              fi
-            done
+            copy=".claude/rules/$name.md"
+            if [ ! -f "$copy" ]; then
+              echo "::error file=$src::missing copy $copy"
+              status=1
+            elif ! diff -q "$src" "$copy" >/dev/null; then
+              echo "::error file=$copy::out of sync with $src"
+              status=1
+            fi
           done
           exit $status
 
@@ -57,27 +56,12 @@ jobs:
             src=".agents/rules/$(basename "$copy")"
             [ -f "$src" ] || { echo "::error file=$copy::no source at $src"; status=1; }
           done
-          for copy in .cursor/rules/*.mdc; do
-            src=".agents/rules/$(basename "$copy" .mdc).md"
-            [ -f "$src" ] || { echo "::error file=$copy::no source at $src"; status=1; }
-          done
           exit $status
-
-      - name: Cursor rules use the .mdc extension
-        run: |
-          # Cursor recognizes only .mdc under .cursor/rules and silently
-          # ignores .md there, so a stray .md is a rule nobody applies.
-          shopt -s nullglob
-          stray=(.cursor/rules/*.md)
-          if [ ${#stray[@]} -gt 0 ]; then
-            printf '::error file=%s::.cursor/rules must use .mdc, not .md\n' "${stray[@]}"
-            exit 1
-          fi
 
       - name: No unfilled placeholders
         run: |
           if grep -rIn --exclude-dir=.git --exclude-dir=skills -e '\[FILL IN' \
-               --include='*.md' --include='*.mdc' --include='*.json' . ; then
+               --include='*.md' --include='*.json' . ; then
             echo "::error::unfilled [FILL IN placeholders above"
             exit 1
           fi

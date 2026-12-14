@@ -6,7 +6,7 @@
 
 ## Bu kit nedir, ne değildir
 
-**Nedir:** Herhangi bir dil/stack için AI asistanlarına (Claude Code, Cursor, Codex CLI, GitHub Copilot, Gemini/Antigravity, Kiro) verilecek bir **davranış/kural şablonunun boş iskeleti**dir — çoklu-araç senkron mimarisi, klasör yapısı ve mekanizmalar hazır; dile/stack'e özgü kurallar, skill'ler ve örnekler henüz doldurulmamıştır.
+**Nedir:** Herhangi bir dil/stack için desteklenen iki AI aracına (Claude Code ve Codex; Cursor, Copilot, Gemini/Antigravity ve Kiro desteği 2026-11-20'de kaldırıldı) verilecek bir **davranış/kural şablonunun boş iskeleti**dir — `.agents/` → `.claude` senkron mimarisi, klasör yapısı ve mekanizmalar hazır; dile/stack'e özgü kurallar, skill'ler ve örnekler henüz doldurulmamıştır.
 
 **Ne değildir:**
 - Çalıştırılabilir bir kütüphane/framework değildir — herhangi bir gerçek projeye bağımlılığı yoktur.
@@ -14,7 +14,7 @@
 
 ## Mimari — tek cümlede
 
-Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.agents/` altında yaşar**; `.claude/`, `.cursor/` klasörlerindeki kural dosyaları oradan **otomatik üretilir** (elle düzenlenmez). Nedeni ve mekanizması: [.agents/rules/sync-workflow.md](../.agents/rules/sync-workflow.md).
+Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.agents/` altında yaşar**; `.claude/rules` ve `.claude/commands` oradan **elle kopyalanır**, `.claude/skills` ise `.agents/skills`'e elle kurulan junction'dır (kopyalar yerinde düzenlenmez). Nedeni ve mekanizması: [.agents/rules/sync-workflow.md](../.agents/rules/sync-workflow.md).
 
 ---
 
@@ -22,9 +22,8 @@ Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.ag
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `AGENTS.md` | Codex CLI, Cursor, GitHub Copilot, Gemini/Antigravity ve Kiro'nun **doğrudan okuduğu** evrensel kural özeti. Bu kitte tamamen doldurulmuş — ALV format kuralları, iki dilin konvansiyonları, kanıt disiplini. **Elle yazılır, script'ten üretilmez.** |
+| `AGENTS.md` | Codex'in **doğrudan okuduğu** (Git kökünden çalışma klasörüne kadar) kural özeti. Bu kitte tamamen doldurulmuş — ALV format kuralları, iki dilin konvansiyonları, kanıt disiplini. **Elle yazılır, script'ten üretilmez.** |
 | `README.md` | İnsan okuyucu için proje tanıtımı, kurulum (Quick Start), kit yapısının genel görünümü. Aynı şekilde placeholder'lı. Başlığı `{spec-kits-name}` — İngilizce, template-builder mülakatında kullanıcı ile kararlaştırılıp onaylanan tek isim (ayrı bir Türkçe başlık yok, README.tr-TR.md da aynı ismi kullanır). |
-| `GEMINI.md` | Gemini CLI'ın giriş noktası. Gemini CLI bağlamını `GEMINI.md` hiyerarşisinden kurar (`~/.gemini/GEMINI.md`, sonra cwd'den kök'e kadar) — `.gemini/rules/project-rules.md`'yi kendiliğinden **okumaz**. Bu dosya içerik çoğaltmaz, `@./.gemini/rules/project-rules.md` ile onu import eder; böylece o dosya düzenlendiği tek yer olarak kalır. |
 | `CHANGELOG.md` | Sürüm geçmişi (Keep a Changelog + SemVer). `settings.json`'daki `current_version` ile git tag listesi çeliştiğinde hakem odur (bkz. `.agents/rules/kit-settings.md`). `[Unreleased]` altında biriktirilir; yayında başlık sürüm numarasına çevrilir, `settings.json` aynı commit'te güncellenir, sonra annotated tag atılır. |
 | `settings.json` | Bu kitin kendi çalışma-zamanı ayarları — commit'lenir. Şu an sadece `versioning.current_version` (semver) tutuyor; şema `.agents/rules/kit-settings.md`'de. |
 | `README.tr-TR.md` | `README.md`'nin birebir Türkçe karşılığı — aynı bölüm sırası, aynı `{spec-kits-name}` başlığı (çevrilmez). template-builder ikisini paralel doldurur (Step 12). Dosya adı nokta-ayraçlı (`README.tr-TR.md`), alt çizgili değil — `CONTRIBUTING.tr-TR.md`/`SECURITY.tr-TR.md` ile aynı kalıp. |
@@ -33,7 +32,6 @@ Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.ag
 | `CONTRIBUTING.md` / `CONTRIBUTING.tr-TR.md` | "Contributing to {spec-kits-name}" — hata bildirimi, PR süreci, teknik standartlara (AGENTS.md'ye referansla) işaret. README.tr-TR.md gibi paralel çift. |
 | `SECURITY.md` / `SECURITY.tr-TR.md` | Güvenlik açığı bildirme süreci — Supported Versions tablosu `:white_check_mark:`/`:x:` kullanır. README.tr-TR.md gibi paralel çift. |
 | `.gitignore` | Genel (dil-agnostik) git-ignore kuralları — node_modules, .venv, .env, log/temp dosyaları vb. Stack-özgü derleme çıktısı desenleri template-builder tarafından eklenir. |
-| `.cursorignore` | Cursor'un indekslemeyeceği yollar — `.agents/` gibi önemli yollar burada asla dışlanmaz. `src/temp/` ve `src/bin/` dışlanır (derleme artıkları ve 100 MB'lık `ffmpeg.exe`). |
 
 ## `.agents/` — Tek Kaynak (Single Source of Truth)
 
@@ -96,13 +94,9 @@ Bu klasörlerin çoğu **üretilmiş** (generated) içerik barındırır — kay
 | `.claude/CLAUDE.md` | Elle yazılır | Claude Code'un otomatik okuduğu kök talimat — proje özeti + `.agents/` mimarisine yönlendirme. Bu kitte doldurulmuş. |
 | `.claude/settings.json` | Elle yazılır | İzin ayarları — `permissions.allow` (generator komutu ön-onaylı) ve `permissions.deny` (`.env`/`.key`/`.pem`/`.pfx`/`.p12` okumaları engelli). Şema `Tool(specifier)` biçiminde; uydurma `allowCommands`/`denyPaths` anahtarları Claude Code tarafından sessizce yok sayılıyordu. |
 | `.claude/rules/*.md` | ⚙️ **Üretilmiş** | `.agents/rules/`'ın birebir kopyası — Claude Code'un native olarak buradan okuduğu format. |
-| `.claude/skills/<skill-adı>` | ⚙️ **Üretilmiş link** | `.agents/skills/<skill-adı>`'a işaret eden junction (Windows) / symlink. Claude Code skill'leri **sadece** `.claude/skills/` altında keşfeder; `.agents/skills/` onun keşif konumlarından biri değil. İçerik değil, link — `.gitignore`'da, commit'lenmez, klonlandıktan sonra generator yeniden üretir. |
+| `.claude/skills/<skill-adı>` | ⚙️ **Üretilmiş link** | `.agents/skills/<skill-adı>`'a işaret eden junction (Windows) / symlink. Claude Code skill'leri **sadece** `.claude/skills/` altında keşfeder; `.agents/skills/` onun keşif konumlarından biri değil. İçerik değil, link — `.gitignore`'da, commit'lenmez, klonlandıktan sonra elle kurulur (`mklink /J`). Codex `.agents/skills/`'i doğrudan okur. |
 | `.claude/commands/review.md` | ⚙️ **Üretilmiş** | `.agents/commands/review.md`'nin kopyası — `/review` komutu. |
 | `.claude/commands/<skill-adı>.md` | ⚙️ **Üretilmiş** | Her `.agents/skills/*` klasörü için otomatik üretilen ince komut sarmalayıcısı — skill'i doğal-dil eşleşmesine güvenmeden, deterministik şekilde ilk adımından başlatır. Sadece Claude Code'da var. |
-| `.cursor/rules/*.mdc` | ⚙️ **Üretilmiş** | `.agents/rules/`'ın Cursor formatındaki kopyası. |
-| `.gemini/rules/project-rules.md` | Elle yazılır | Gemini/Antigravity için `AGENTS.md`'ye benzer, Gemini'ye özel kısa özet. Bu kitte doldurulmuş. |
-| `.github/copilot-instructions.md` | Elle yazılır | GitHub Copilot'un workspace'e enjekte ettiği ön-prompt; `AGENTS.md`'ye referans verir, tekrar etmez. Bu kitte doldurulmuş. |
-| `.kiro/steering/*.md` (4 dosya: `product.md`, `tech.md`, `structure.md`, `frameworks.md`) | Elle yazılır | Kiro AI'nin "steering" (yönlendirme) dokümanları — kural değil, daha çok "proje bağlamı" niteliğinde, bu yüzden `.agents/` senkron şemasının dışında tutuluyor. Bu kitte doldurulmuş. |
 | `.specify/*.md` (4 şablon) | Elle yazılır | Spec-driven geliştirme şablonları (`constitution.md`, `spec-template.md`, `plan-template.md`, `tasks-template.md`) — büyük bir özellik eklerken kod yazmadan önce doldurulması önerilen, opsiyonel şablonlar. Çoğu zaten dil-agnostik; birkaçında stack-özgü yer tutucu kalmamış. |
 | `.vscode/settings.json` | Elle yazılır | VS Code'un `files.exclude`/`search.exclude` ayarları — şu an sadece genel (OS/dependency) desenler var, stack-özgü derleme çıktıları template-builder tarafından eklenir. |
 
@@ -127,11 +121,11 @@ elle oluşturana kadar **hiçbir skill Claude Code tarafından görülmez**
 |---|---|
 | `proje-haritasi.md` | Bu dosya. |
 | `alpemix-alv-converter-analysis.md` | Kit tamamlandığında çalıştırılan beş-mercek self-audit raporu: mekanik geçitlerin sonucu ve bulunan/düzeltilen kusurlar. |
-| `ai-ignore-strategy.md` | Hangi dosyaların AI bağlamından hariç tutulacağı/tutulmayacağı stratejisi (`.gitignore`, `.cursorignore`, `.vscode/settings.json` ile ilişkisi). |
+| `ai-ignore-strategy.md` | Hangi dosyaların AI bağlamından hariç tutulacağı/tutulmayacağı stratejisi (`.gitignore`, `.vscode/settings.json` ile ilişkisi; iki aracın da depo düzeyinde ignore dosyası yok). |
 
 ## `examples/`
 
-Şu an sadece kendi amacını açıklayan bir `README.md` içeriyor — `src/` ve `docs/images/` ile aynı gerekçe: boş klasör git'te izlenmediği için bu dosya klasörün taze bir clone'da da var olmasını garanti eder (bu dosya olmadan `examples/` sessizce kaybolur, ama `AGENTS.md`/`.github/copilot-instructions.md`/`docs/ai-ignore-strategy.md` onu hâlâ "her zaman bağlama al" listesinde tutar — kite ölü referans olarak miras kalır). Derlenebilir/örnek kaynak kodu — kural dosyalarındaki kısa kod parçacıklarının aksine, burada **tam çalışan örnekler** olması beklenir. AI, bir desenin gerçek uygulamasını görmek istediğinde buraya bakar. template-builder, mülakat sonucunda stack'e özgü örnekleri buraya ekler.
+Şu an sadece kendi amacını açıklayan bir `README.md` içeriyor — `src/` ve `docs/images/` ile aynı gerekçe: boş klasör git'te izlenmediği için bu dosya klasörün taze bir clone'da da var olmasını garanti eder (bu dosya olmadan `examples/` sessizce kaybolur, ama `AGENTS.md`/`.claude/CLAUDE.md`/`docs/ai-ignore-strategy.md` onu hâlâ "her zaman bağlama al" listesinde tutar — kite ölü referans olarak miras kalır). Derlenebilir/örnek kaynak kodu — kural dosyalarındaki kısa kod parçacıklarının aksine, burada **tam çalışan örnekler** olması beklenir. AI, bir desenin gerçek uygulamasını görmek istediğinde buraya bakar. template-builder, mülakat sonucunda stack'e özgü örnekleri buraya ekler.
 
 ## `src/`
 

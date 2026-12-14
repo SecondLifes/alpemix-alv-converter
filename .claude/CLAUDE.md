@@ -106,18 +106,18 @@ silently; let the user decide.
 
 `.claude/rules/*.md` and `.claude/commands/*.md` are **copies** of
 `.agents/rules/*.md` and `.agents/commands/*.md` (the real source of truth,
-shared with Cursor). Never hand-edit a file directly under `.claude/rules/` or
+shared with Codex). Never hand-edit a file directly under `.claude/rules/` or
 `.claude/commands/` — edit the corresponding file under `.agents/` instead,
 then copy it over in the same turn.
 
 This kit has **no `tools/` folder**: the generator that used to do the copying
 was removed, so nothing does it for you and nothing overwrites a stray edit
-either — the two just diverge silently. A rule also has to reach
-`.cursor/rules/<name>.mdc` (note the extension). CI checks for drift on every
-push.
+either — the two just diverge silently. CI checks for drift on every push.
 
-Skills (`.agents/skills/*/SKILL.md`) need no such step — read/write them
-directly, no copy exists elsewhere. Full rationale: `.agents/rules/sync-workflow.md`.
+Skills (`.agents/skills/*/SKILL.md`) are edited only there — no content copy
+exists elsewhere. Codex reads `.agents/skills/` directly; Claude Code reaches
+each skill through a hand-made junction under `.claude/skills/` (`mklink /J`).
+Full rationale: `.agents/rules/sync-workflow.md`.
 
 ## Spec-Driven Workflow (Optional)
 

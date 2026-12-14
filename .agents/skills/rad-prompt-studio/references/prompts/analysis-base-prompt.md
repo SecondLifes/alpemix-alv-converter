@@ -74,9 +74,8 @@ user's request explicitly asks for full-folder traversal instead:
   scripts, not instruction content), and project meta (`README*`,
   `LICENSE`, `CONTRIBUTING*`, `SECURITY*`, `CODE_OF_CONDUCT*`,
   `ACKNOWLEDGMENTS*`).
-- **Generated per-tool mirrors** (`.cursor/rules/`,
-  `.gemini/rules/project-rules.md`, `.github/copilot-instructions.md`,
-  `.kiro/steering/`) are copies of `.agents/` content per
+- **Generated mirrors** (`.claude/rules/`, `.claude/commands/`) are
+  copies of `.agents/` content per
   `sync-workflow.md` — open them only to check for drift against the
   canonical `.agents/` source, never analyze their content as if it were
   original.

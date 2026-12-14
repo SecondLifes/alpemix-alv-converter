@@ -1,26 +1,24 @@
 ---
-description: "How this repo's multi-tool AI config is organized and kept in sync — read this before editing any rule, command or skill."
+description: "How this repo's AI config is organized and kept in sync — read this before editing any rule, command or skill."
 alwaysApply: true
 ---
 
 # AI Config Source of Truth & Sync Workflow
 
-This repo supports five AI coding tools (Claude Code, Cursor, Codex CLI, GitHub
-Copilot, Gemini/Antigravity CLI). To avoid maintaining near-duplicate copies by
-hand, most content has a single canonical source under `.agents/`.
+This repo supports two AI coding tools: Claude Code and Codex. (Cursor, GitHub
+Copilot, Gemini/Antigravity and Kiro were supported until 2026-11-20, when the
+workspace owner dropped them; their files were deleted.) To avoid maintaining
+near-duplicate copies by hand, most content has a single canonical source under
+`.agents/`.
 
 ## Where content actually lives
 
 | Content | Canonical source | Generated / native copies |
 |---|---|---|
-| Rules (per-topic, glob-scoped) | `.agents/rules/*.md` | `.claude/rules/*.md` and `.cursor/rules/*.mdc` — **hand-synced copies**, never edited in place. Note the extension: Cursor recognizes only `.mdc` under `.cursor/rules` and silently ignores `.md` there (cursor.com/docs/rules). |
+| Rules (per-topic, glob-scoped) | `.agents/rules/*.md` | `.claude/rules/*.md` — **hand-synced copy**, never edited in place. Codex has no per-topic rule folder; it reaches the rules through `AGENTS.md`. |
 | Slash commands | `.agents/commands/*.md` | `.claude/commands/*.md` — **hand-synced copy**, never edited in place |
-| Skills | `.agents/skills/*/SKILL.md` | content is never copied, but Claude Code needs an entry point: a junction/symlink per skill at `.claude/skills/<skill-name>` → `.agents/skills/<skill-name>`, created by hand. Claude Code additionally gets a thin wrapper at `.claude/commands/<skill-name>.md` so the skill is also invocable as an explicit `/<skill-name>` command — see below. |
-| Root universal summary | `AGENTS.md` | none — hand-authored, references `.agents/rules` for detail |
-| Gemini/Antigravity summary | `.gemini/rules/project-rules.md` | none — hand-authored, same role as `AGENTS.md` but Gemini-specific. Reached through the root `GEMINI.md`, which imports it with `@./.gemini/rules/project-rules.md`: Gemini CLI builds context from the `GEMINI.md` hierarchy and does not read `.gemini/rules/` on its own (geminicli.com/docs/cli/gemini-md). |
-| Gemini entry point | `GEMINI.md` (repo root) | none — hand-authored, deliberately thin: an import plus a pointer, so no content is duplicated |
-| Copilot pre-prompt | `.github/copilot-instructions.md` | none — hand-authored, references `AGENTS.md` |
-| Kiro steering docs | `.kiro/steering/*.md` | none — different concept (living project context, not per-topic rules), intentionally out of this sync scheme |
+| Skills | `.agents/skills/*/SKILL.md` | content is never copied (Codex reads `.agents/skills/` directly), but Claude Code needs an entry point: a junction/symlink per skill at `.claude/skills/<skill-name>` → `.agents/skills/<skill-name>`, created by hand. Claude Code additionally gets a thin wrapper at `.claude/commands/<skill-name>.md` so the skill is also invocable as an explicit `/<skill-name>` command — see below. |
+| Root universal summary | `AGENTS.md` | none — hand-authored, references `.agents/rules` for detail. Codex reads it directly (its project instructions file, found from the Git root down to the working directory). |
 
 ## Mandatory workflow — the copies are now synced by hand
 
@@ -36,7 +34,7 @@ hand, most content has a single canonical source under `.agents/`.
 
 | Source you touched | Copies you must update by hand |
 |---|---|
-| `.agents/rules/<name>.md` | `.claude/rules/<name>.md` (same content) **and** `.cursor/rules/<name>.mdc` (same content, **`.mdc` extension**) |
+| `.agents/rules/<name>.md` | `.claude/rules/<name>.md` (same content) |
 | `.agents/commands/<name>.md` | `.claude/commands/<name>.md` |
 | deleted a source file | delete every copy of it too |
 | added a skill folder `.agents/skills/<name>/` | create the junction `.claude/skills/<name>` → `.agents/skills/<name>`, and a thin `/<name>` wrapper at `.claude/commands/<name>.md` |
@@ -52,16 +50,15 @@ A quick drift check before committing — it should print nothing:
 ```bash
 for f in .agents/rules/*.md; do n=$(basename "$f" .md)
   diff -q "$f" ".claude/rules/$n.md"
-  diff -q "$f" ".cursor/rules/$n.mdc"
 done
 ```
 
 The same check runs in CI (`.github/workflows/verify.yml`), which is now the
-only thing standing between a forgotten copy and a rule that silently applies
-to Claude but not to Cursor. **Editing a file under `.claude/rules/`,
-`.cursor/rules/` or `.claude/commands/` instead of its `.agents/` source is
+only thing standing between a forgotten copy and a rule that silently differs
+between `.agents/` and Claude Code's copy. **Editing a file under `.claude/rules/`
+or `.claude/commands/` instead of its `.agents/` source is
 still wrong** — nothing overwrites it any more, so the two simply diverge and
-the divergence is invisible until someone notices two tools behaving
+the divergence is invisible until someone notices Claude Code and Codex behaving
 differently. `.agents/` remains the single source of truth; that did not
 change when the generator went away.
 

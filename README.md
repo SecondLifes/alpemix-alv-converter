@@ -2,17 +2,11 @@
 
 <div align="center">
 
-**An opinionated ecosystem of rules, *skills* and *steerings* to elevate Delphi and Python work on an undocumented binary format to state-of-the-art with Artificial Intelligence.**
+**An opinionated ecosystem of rules and *skills* to elevate Delphi and Python work on an undocumented binary format to state-of-the-art with Artificial Intelligence.**
 
 [![🇹🇷 Türkçe ](https://img.shields.io/badge/Turkish-Türkiye-red)](README.tr-TR.md)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Ready-blue?logo=github)](https://github.com/features/copilot)
-[![Cursor](https://img.shields.io/badge/Cursor-Rules-purple)](https://cursor.sh)
 [![Claude](https://img.shields.io/badge/Claude-Code-brown?logo=anthropic)](https://claude.ai)
-[![Gemini](https://img.shields.io/badge/Gemini-Skills-orange?logo=google)](https://gemini.google.com)
-[![Kiro](https://img.shields.io/badge/Kiro-Steering-teal)](https://kiro.dev)
-[![Qwen](https://img.shields.io/badge/Qwen-AGENTS.md-purple)](https://chat.qwen.ai)
-[![Kimi](https://img.shields.io/badge/Kimi-AGENTS.md-lightgrey)](https://kimi.moonshot.cn)
 
 *[🇹🇷 Türkçe](README.tr-TR.md) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Acknowledgments](ACKNOWLEDGMENTS.md)*
 
@@ -66,20 +60,17 @@ The **Alpemix ALV Converter AI Spec-Kit** is not a code framework — it's a set
 
 ## 🤖 Supported AI Tools
 
+This kit supports exactly two tools: Claude Code and Codex. (Cursor, GitHub Copilot,
+Gemini/Antigravity and Kiro files were removed on 2026-11-20.)
+
 | Tool | Configuration File | How It Works |
 |---|---|---|
-| **GitHub Copilot** | `.github/copilot-instructions.md` | Pre-prompt injected into Workspace/Chat |
-| **Cursor** | `.cursor/rules/*.mdc` (generated) | Rules loaded by context |
 | **Claude Code** | `.claude/` (rules, commands and skill links all generated) | Rules by context; skills discovered through `.claude/skills/` |
-| **Codex CLI** | `AGENTS.md` | Reads it directly, no dedicated folder needed |
-| **Google Gemini / Antigravity** | `GEMINI.md` (root) → imports `.gemini/rules/project-rules.md` | Gemini CLI loads the `GEMINI.md` hierarchy; it does not read `.gemini/rules/` on its own |
-| **Kiro AI** | `.kiro/steering/*.md` | Stack and architectural constraints |
-| **Qwen / Kimi** | `AGENTS.md` (manual) | No native auto-discovery — point the tool at `AGENTS.md` explicitly; unlike the tools above, it is not read automatically |
-| **Any AI** | `AGENTS.md` | Universal rules (project root) |
-| **All of the above** | `.agents/skills/*/SKILL.md` | Shared skills — one editable copy, never duplicated per tool |
+| **Codex** | `AGENTS.md`, `.agents/skills/` | Reads both directly, no generated copy needed |
+| **Both** | `.agents/skills/*/SKILL.md` | Shared skills — one editable copy, never duplicated per tool |
 
 > Rules and commands have a single canonical source at `.agents/rules/` and
-> `.agents/commands/`; `.claude/rules`, `.cursor/rules` (as `.mdc`),
+> `.agents/commands/`; `.claude/rules`,
 > `.claude/commands` and the `.claude/skills/` links are all generated from it
 > by hand from `.agents/` — see `.agents/rules/sync-workflow.md`.
 > Run that script once after cloning: the skill links are machine-local and
@@ -158,11 +149,11 @@ reads correctly against the other.
 ```
 [project-name]-spec-kit/
 │
-├── AGENTS.md                        # 🌐 Universal rules (Codex, Copilot, Kiro, Antigravity, Gemini)
+├── AGENTS.md                        # 🌐 Codex reads this directly; CLAUDE.md restates it
 │
 ├── .agents/                         # 📦 SINGLE SOURCE OF TRUTH — edit here, nowhere else
 │   ├── rules/                       # Context-specific rules (one file per topic)
-│   │   └── sync-workflow.md         # How this whole multi-tool setup is kept in sync — read first
+│   │   └── sync-workflow.md         # How the .agents/ → .claude sync works — read first
 │   ├── commands/
 │   │   └── review.md                # Slash-command source: /review
 │   └── skills/                      # On-demand skills (SKILL.md per folder) — the only editable copy;
@@ -173,7 +164,6 @@ reads correctly against the other.
 │       └── rad-web-scraping/        # Bundled — web scraping / structured data extraction (tool selection, discovery priority)
 │                                     # (add stack-specific skills here as the stack is filled in — see Step 7/8)
 │
-├── GEMINI.md                        # 🌐 Gemini CLI entry point — imports .gemini/rules/project-rules.md
 ├── CHANGELOG.md                     # Version history; arbiter when settings.json and git tags disagree
 │
 ├── .claude/
@@ -185,23 +175,8 @@ reads correctly against the other.
 │   └── skills/                      # 🔗 Links → .agents/skills — gitignored, created with mklink /J
 │
 ├── .github/
-│   ├── copilot-instructions.md      # 🤖 Pre-prompt for GitHub Copilot (hand-authored, references AGENTS.md)
 │   └── workflows/
 │       └── verify.yml               # CI: checks .agents/ copies for drift on push and PR
-│
-├── .cursor/
-│   └── rules/                       # 📋 Hand-synced copy of .agents/rules as *.mdc — edit the source
-│
-├── .gemini/
-│   └── rules/
-│       └── project-rules.md         # Hand-authored summary, same role as AGENTS.md but Gemini-specific
-│
-├── .kiro/
-│   └── steering/
-│       ├── product.md               # Product vision
-│       ├── tech.md                  # Technology stack
-│       ├── structure.md             # Layer architecture
-│       └── frameworks.md            # Framework guides
 │
 ├── .specify/                        # AI-assisted spec templates
 │   ├── constitution.md              # Project constitution and constraints
@@ -254,24 +229,17 @@ YourProject/
 ├── .agents/           ← copy the folder (single source of truth: rules, commands, skills)
 ├── .claude/           ← copy the folder (generated rules/commands already included)
 ├── .github/           ← copy the folder
-├── .cursor/           ← copy the folder (generated rules already included)
-├── .gemini/           ← copy the folder
-├── .kiro/             ← copy the folder
 └── .specify/          ← copy the folder (optional — spec templates)
 ```
 
 If you later add or edit a file under `.agents/rules/` or `.agents/commands/`,
-copy it into `.claude/rules/` and `.cursor/rules/` (as `.mdc`) by hand to refresh
-`.claude/rules`, `.cursor/rules` and `.claude/commands`.
+copy it into `.claude/rules/` (or `.claude/commands/`) by hand to refresh the
+copy Claude Code reads.
 
 ### 3. AI automatically takes over the rules
 
-- **Claude Code** — Applies `.claude/CLAUDE.md`, reads `.claude/rules/*.md` (generated) and `.agents/skills/*/SKILL.md` directly
-- **Cursor** — Reads `.cursor/rules/*.mdc` (generated) automatically by context
-- **Codex CLI** — Reads `AGENTS.md` at the project root, plus `.agents/skills/*/SKILL.md`
-- **GitHub Copilot** — Reads `.github/copilot-instructions.md` in workspace, plus `.agents/skills/*/SKILL.md`
-- **Antigravity / Gemini** — Reads `.gemini/rules/project-rules.md`, plus `.agents/skills/*/SKILL.md`
-- **Kiro** — Reads `.kiro/steering/*.md` as fixed product context
+- **Claude Code** — Applies `.claude/CLAUDE.md`, reads `.claude/rules/*.md` (generated) and reaches `.agents/skills/*/SKILL.md` through the generated `.claude/skills/` links
+- **Codex** — Reads `AGENTS.md` from the Git root down to the working directory, plus `.agents/skills/*/SKILL.md` directly
 
 > **No additional configuration required.** Open the project, use your preferred AI and notice the difference.
 
@@ -343,7 +311,6 @@ written down as unknown and rejected in code, not quietly filled in.
 This project enforces a multi-layer strategy to control what AI agents index and use as context. Before submitting a PR:
 
 - [ ] Build output folders of any new subproject are covered by `.gitignore`
-- [ ] `.cursorignore` includes any new heavy or binary paths
 - [ ] Essential instruction files (`AGENTS.md`, rules, skills, examples) are **NOT** excluded
 - [ ] `.vscode/settings.json` excludes are up to date for new artifact types
 - [ ] No secrets (`*.key`, `*.pfx`, `.env`) are committed or referenced
@@ -369,9 +336,9 @@ open a public issue for it.
 
 Quick version — if your favorite framework or library needs a guide for AI, add:
 
-1. **Rule** → `.agents/rules/your-framework.md`, then copy it to `.claude/rules/` and `.cursor/rules/` (as `.mdc`) to regenerate `.claude/rules/` and `.cursor/rules/` — do **not** hand-edit those two folders directly, your change will be overwritten on the next run.
+1. **Rule** → `.agents/rules/your-framework.md`, then copy it to `.claude/rules/` by hand — do **not** edit that copy directly; nothing regenerates it, so an edit made only there silently diverges.
 2. **Skill** → `.agents/skills/your-framework/SKILL.md` (one copy, the only place it is ever edited — no content to regenerate, but run `pwsh tools/generate-ai-configs.ps1` afterward so Claude Code gets both its `.claude/skills/your-framework` link, without which it never discovers the skill, and the matching `/your-framework` command wrapper).
-3. **Reference** → mention it in `AGENTS.md` (and `.gemini/rules/project-rules.md` if it's framework/database-specific, matching the existing entries).
+3. **Reference** → mention it in `AGENTS.md` (and in `.claude/CLAUDE.md` if it's framework/database-specific, matching the existing entries).
 
 ### How to contribute
 
@@ -392,7 +359,7 @@ git push origin feat/add-something
 
 ## 🗣️ AI Commands You Can Use
 
-Open **this kit itself** as the working folder in any supported AI CLI (Claude Code, Codex, Gemini/Antigravity, Cursor) — the commands below run locally, driven by the bundled `rad-prompt-studio` skill and this kit's own `AGENTS.md`:
+Open **this kit itself** as the working folder in either supported AI CLI (Claude Code or Codex) — the commands below run locally, driven by the bundled `rad-prompt-studio` skill and this kit's own `AGENTS.md`:
 
 | You say | What happens |
 |---|---|

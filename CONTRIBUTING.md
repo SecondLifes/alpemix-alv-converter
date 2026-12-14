@@ -34,9 +34,9 @@ naming, error-handling, and architecture conventions.
 
 To add new capability rather than fix an existing one:
 
-1. **Rule** → `.agents/rules/your-topic.md`, then copy it by hand to `.claude/rules/your-topic.md` and `.cursor/rules/your-topic.mdc` (note the `.mdc`) — do **not** edit those two folders directly; nothing regenerates them, so an edit made only there silently diverges from the source.
+1. **Rule** → `.agents/rules/your-topic.md`, then copy it by hand to `.claude/rules/your-topic.md` — do **not** edit that folder directly; nothing regenerates them, so an edit made only there silently diverges from the source.
 2. **Skill** → `.agents/skills/your-skill/SKILL.md` (one copy, the only place it is ever edited). Afterwards create the link Claude Code needs — `mklink /J ".claude\skills\your-skill" ".agents\skills\your-skill"` — without which it never discovers the skill, plus a thin `/your-skill` wrapper at `.claude/commands/your-skill.md`.
-3. **Reference** → mention it in `AGENTS.md` (and `.gemini/rules/project-rules.md` if it's framework/database-specific, matching the existing entries) and in `docs/proje-haritasi.md`.
+3. **Reference** → mention it in `AGENTS.md` (and in `.claude/CLAUDE.md` if it's framework/database-specific, matching the existing entries) and in `docs/proje-haritasi.md`.
 
 ### Testing
 

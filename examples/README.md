@@ -25,7 +25,7 @@ stack — not scratch space and not generated output.
 
 Git does not track empty directories. Without a file here, `examples/`
 silently disappears from any fresh clone — while `AGENTS.md`,
-`.github/copilot-instructions.md` and `docs/ai-ignore-strategy.md` all
+`.claude/CLAUDE.md` and `docs/ai-ignore-strategy.md` all
 still list `examples/**/*` as always-load context, leaving a dead
 reference in every kit built from that clone. This is the same guarantee
 `src/README.md` and `docs/images/README.md` provide for their own folders.
