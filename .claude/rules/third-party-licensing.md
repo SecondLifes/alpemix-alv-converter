@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "Third-Party Binaries and Licensing"
+---
+
 # Third-Party Binaries and Licensing
 
 This project ships someone else's compiled software. FFmpeg does the

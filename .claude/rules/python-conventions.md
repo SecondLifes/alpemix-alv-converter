@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "Python Conventions"
+---
+
 # Python Conventions
 
 The Python implementation is the exploratory and testable half of this

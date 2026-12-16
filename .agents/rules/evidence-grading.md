@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "Evidence Grading — the rule this whole kit is built on"
+---
+
 # Evidence Grading — the rule this whole kit is built on
 
 This project reconstructs an undocumented format. Most of what it "knows"

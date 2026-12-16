@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "Delphi Conventions"
+---
+
 # Delphi Conventions
 
 The Delphi implementation is a Win32 console EXE with **no dependency

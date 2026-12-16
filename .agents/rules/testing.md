@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "Testing"
+---
+
 # Testing
 
 ## The honest current state

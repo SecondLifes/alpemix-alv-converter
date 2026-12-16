@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "Streaming Pipeline — canvas, timing, FFmpeg"
+---
+
 # Streaming Pipeline — canvas, timing, FFmpeg
 
 A recording is tens of thousands of frames at desktop resolution. The

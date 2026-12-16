@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "Input Resolution — which recording am I working on?"
+---
+
 # Input Resolution — which recording am I working on?
 
 This kit's work always operates on a specific `.alv` file. Resolve which

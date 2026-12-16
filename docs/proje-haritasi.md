@@ -6,7 +6,7 @@
 
 ## Bu kit nedir, ne değildir
 
-**Nedir:** Herhangi bir dil/stack için desteklenen iki AI aracına (Claude Code ve Codex; Cursor, Copilot, Gemini/Antigravity ve Kiro desteği 2026-11-20'de kaldırıldı) verilecek bir **davranış/kural şablonunun boş iskeleti**dir — `.agents/` → `.claude` senkron mimarisi, klasör yapısı ve mekanizmalar hazır; dile/stack'e özgü kurallar, skill'ler ve örnekler henüz doldurulmamıştır.
+**Nedir:** Herhangi bir dil/stack için desteklenen üç AI aracına (Claude Code, Codex ve Antigravity CLI; Cursor, Copilot ve Kiro desteği 2026-11-20'de kaldırıldı) verilecek bir **davranış/kural şablonunun boş iskeleti**dir — `.agents/` → `.claude` senkron mimarisi, klasör yapısı ve mekanizmalar hazır; dile/stack'e özgü kurallar, skill'ler ve örnekler henüz doldurulmamıştır.
 
 **Ne değildir:**
 - Çalıştırılabilir bir kütüphane/framework değildir — herhangi bir gerçek projeye bağımlılığı yoktur.
@@ -121,7 +121,7 @@ elle oluşturana kadar **hiçbir skill Claude Code tarafından görülmez**
 |---|---|
 | `proje-haritasi.md` | Bu dosya. |
 | `alpemix-alv-converter-analysis.md` | Kit tamamlandığında çalıştırılan beş-mercek self-audit raporu: mekanik geçitlerin sonucu ve bulunan/düzeltilen kusurlar. |
-| `ai-ignore-strategy.md` | Hangi dosyaların AI bağlamından hariç tutulacağı/tutulmayacağı stratejisi (`.gitignore`, `.vscode/settings.json` ile ilişkisi; iki aracın da depo düzeyinde ignore dosyası yok). |
+| `ai-ignore-strategy.md` | Hangi dosyaların AI bağlamından hariç tutulacağı/tutulmayacağı stratejisi (`.gitignore`, `.vscode/settings.json` ile ilişkisi; Codex ve Claude Code'un depo düzeyinde ignore dosyası yok; Antigravity CLI kontrol edilmedi). |
 
 ## `examples/`
 

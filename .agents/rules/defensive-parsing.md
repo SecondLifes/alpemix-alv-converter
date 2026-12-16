@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "Defensive Parsing"
+---
+
 # Defensive Parsing
 
 Every byte read by this project comes from a file whose format is

@@ -1,6 +1,6 @@
 # Alpemix ALV Converter AI Spec-Kit — AGENTS.md
 
-> This kit supports two AI coding tools: **Codex** reads this file directly (from the Git
+> This kit supports three AI coding tools: **Codex** and **Antigravity CLI** read this file directly (from the Git
 > root down to the working directory); **Claude Code** reads `.claude/CLAUDE.md`, which
 > restates the same rules in its own format — it does not override this file.
 > It defines the universal rules for Delphi and Python development on the Alpemix ALV converter. For the detailed,
@@ -15,7 +15,7 @@
 > that reference alone is the complete instruction to load every file under
 > `.agents/skills/rad-prompt-studio/references/*.md` and adopt all five
 > specialist lenses defined there simultaneously. This holds regardless of
-> which of the two supported tools is reading it.
+> which of the three supported tools is reading it.
 > Never wait for the five roles to be named individually; the enumeration
 > lives inside the skill's own files, not here.
 >
@@ -515,8 +515,7 @@ For rules, load **only the format that matches the tool you are running as**:
 the copies in place, and do not load both `.claude/rules/` and `.agents/rules/`
 in the same session — they're mirrors of the same content, not additive.
 
-(Cursor, GitHub Copilot, Gemini/Antigravity and Kiro were supported until
-2026-11-20; their files were removed then.)
+(Cursor, GitHub Copilot and Kiro were supported until 2026-11-20; their files were removed then.)
 
 ### Files AI Must Never Use as Context
 
@@ -527,4 +526,4 @@ in the same session — they're mirrors of the same content, not additive.
 - Noise: `*.log`, `*.dmp`, `*.bak`, `*.tmp`
 
 See `.gitignore` and `.vscode/settings.json` for the enforced patterns. Neither
-supported tool has a repo-level ignore file — see `docs/ai-ignore-strategy.md`.
+Codex nor Claude Code has a repo-level ignore file — see `docs/ai-ignore-strategy.md`.
