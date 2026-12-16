@@ -56,8 +56,7 @@ adopted, and only once an approved change list exists.
      (see that skill), run as part of the same edit, not deferred to
      someday.
    - Kit-side copies live in separate git repos — commit the kit-side
-     change in the kit's own repo (and note that the parent's submodule
-     pointer needs bumping) rather than leaving the kit dirty.
+     change in the kit's own repo rather than leaving the kit dirty.
 7. **Fix publication workflow (git repos with a GitHub remote).** The AI
    applying the fixes owns the whole publication trail itself — helper
    scripts like a kit's `update.bat` are manual conveniences for humans,
@@ -86,9 +85,11 @@ adopted, and only once an approved change list exists.
       to commits all go live when the *user* pushes; issue creation via
       `gh` is the one step that touches GitHub directly, and it only
       happens for findings the user already approved fixing.
-   6. **Retention** — once a target's fixes are committed, delete its
-      report files per `analysis-output.md`'s Retention rule; git
-      history + issues + CHANGELOG are the permanent record.
+   6. **Retention** — once every finding of the target is closed (fixed,
+      or rejected/deferred by the owner and recorded in the edit report)
+      and the fixes are committed, delete its report files per
+      `analysis-output.md`'s Retention rule; git history + issues +
+      CHANGELOG are the permanent record. A partial fix keeps every report.
    If the repo has no GitHub remote or `gh` isn't authenticated, skip
    the issue step, note that in each commit body, and continue —
    the workflow degrades gracefully, it never blocks the fix.

@@ -108,11 +108,9 @@ target** (determine the owning repo with
   kit repo, drop the redundant target-name folder when the repo root
   itself is the target), and state the fallback in the report header.
 
-If a later Edit Mode pass needs to bump the parent workspace's submodule
-pointer after committing something inside the target's own repo (per
-`rad-template-builder`'s Maintenance Mode conventions), that is a
-separate, explicit step — writing the analysis result itself never
-requires it.
+Committing something inside the target's own repo (per
+`rad-template-builder`'s Maintenance Mode conventions) is a separate,
+explicit step — writing the analysis result itself never requires it.
 
 ### System Analysis mode
 
@@ -434,10 +432,11 @@ Every finding in `CRITICAL` / `BUG` / `ERROR` / `MISSING` / `WARNING` /
 ## Process
 
 1. **Locate and reproduce.** For every candidate finding, locate the exact
-   file/line/command it concerns and reproduce it yourself. Statik okuma
-   ile yetinmeyin, terminal veya araç (MCP) kullanarak iddiayı çalıştırın
-   ve teyit edin. Never verify by re-reading a source analysis's own
-   quoted excerpt; the excerpt is not the source.
+   file/line/command it concerns and reproduce it yourself. Reading the
+   file is not reproducing the finding: run the command, execute the
+   query, load the config — use the terminal or an MCP tool and confirm
+   the claim against what actually happens. Never verify by re-reading a
+   source analysis's own quoted excerpt; the excerpt is not the source.
 2. **Verify against reality.** Classify: `VERIFIED` (matches observed
    reality), `PARTIALLY_VERIFIED` (a real issue exists but severity/
    location/description is off in a stated way), or — if the claim

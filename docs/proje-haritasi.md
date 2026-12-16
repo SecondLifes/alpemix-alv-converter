@@ -109,7 +109,6 @@ bilerek kaldırıldı:
 |---|---|---|
 | `generate-ai-configs.ps1` | `.agents/rules`+`.agents/commands`'ı `.claude/` ve `.cursor/`'a kopyalar, her skill için `.claude/skills/` altına link üretirdi | Kopyalar **elle** tutuluyor; sürüklenmeyi `.github/workflows/verify.yml` yakalıyor (`sync-workflow.md`) |
 | `verify-kit.ps1` | Mekanik tutarlılık kapısı (sürüklenme, `.mdc` uzantısı, frontmatter, yer tutucu, README görselleri, LICENSE) | Kontrollerin çoğu CI workflow'una satır içi taşındı; frontmatter ve README-görsel kontrolleri artık **hiç** çalışmıyor |
-| `register.bat` | Kiti `.rad` hub'ına kaydederdi | Hub'ın kendi script'i doğrudan çağrılıyor (`local-machine-registry.md`) |
 
 Bunun bedeli açıkça yazılsın: kiti klonlayan biri `.claude/skills/` girişlerini
 elle oluşturana kadar **hiçbir skill Claude Code tarafından görülmez**
